@@ -36,13 +36,13 @@ function love.load()
 end
 
 function love.keypressed(key)
-	if string.find("wasd", key) and score == "game over!" then
+	if string.find("wasdupdownleftright", key) and score == "game over!" then
 		score = #snek - 3
 	end
-	if key == "w" and input ~= "s" then input = "w"
-	elseif key == "s" and input ~= "w" then input = "s"
-	elseif key == "a" and input ~= "d" then input = "a"
-	elseif key == "d" and input ~= "a" then input = "d" end
+	if key == "w" or key == "up" and input ~= "s" then input = "w"
+	elseif key == "s" or key == "down" and input ~= "w" then input = "s"
+	elseif key == "a" or key == "left" and input ~= "d" then input = "a"
+	elseif key == "d" or key == "right" and input ~= "a" then input = "d" end
 end
 
 function gameOver()
@@ -75,7 +75,7 @@ function love.update(dt)
 			if headX == apple.x and headY == apple.y then
 				apple.x = math.random(grid.width)
 				apple.y = math.random(grid.height)
-				score = #snek - 3
+				score = #snek - 2 -- it would be -3, but that caused inacurate scores.
 			else
 				table.remove(snek, #snek)
 			end
@@ -86,7 +86,7 @@ function love.update(dt)
 		end
 		
 	elseif score ~= "game over!" then
-		tick = tick + (dt * (score ^ 0.01 + 1))
+		tick = tick + (dt * (score * 0.0	+ 1))
 	end
 end
 
